@@ -1,12 +1,8 @@
-import { RelatedCaseStudies } from "@/components/CaseStudies";
-import { localPlanning } from "@/data/local-planning";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Hero from "@/components/Hero";
-import { Breadcrumbs, JsonLd, QuoteLinks } from "@/components/SeoContent";
-import { absoluteUrl, pageMetadata, publisher, webPage } from "@/lib/seo";
-import { business, phoneHref } from "@/data/business";
+import ContactForm from "@/components/ContactForm";
 import {
   locations,
   getLocation,
@@ -38,8 +34,6 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   return getLocationSlugs().map((slug) => ({ slug }));
 }
@@ -48,7 +42,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const location = getLocation(slug);
   if (!location) return {};
-  return pageMetadata(`/areas-served/${slug}`, `Movers in ${location.name}, FL`, localPlanning[slug].intro.split(". ")[0] + ". Get a free estimate from Freedom Movers.");
+  return {
+    title: `${location.adjective} Movers in ${location.name}, FL | Freedom Moving`,
+    description: `${location.adjective} movers in ${location.name}, FL. Freedom Moving offers professional residential and commercial moving services throughout Broward County.`,
+  };
 }
 
 export default async function LocationPage({ params }: Props) {
@@ -56,31 +53,23 @@ export default async function LocationPage({ params }: Props) {
   const location = getLocation(slug);
   if (!location) notFound();
 
-  const path = `/areas-served/${slug}`;
-  const planning = localPlanning[slug];
   const neighborhoodSection = cityNeighborhoods[slug];
   const otherCities = locations.filter((l) => l.slug !== slug);
 
   return (
     <>
-      <JsonLd nodes={[webPage(path, `Movers in ${location.name}, FL`), {
-        "@type": "Service", "@id": `${absoluteUrl(path)}#service`, url: absoluteUrl(path),
-        name: `Moving services in ${location.name}`, provider: publisher,
-        areaServed: { "@type": "City", name: location.name },
-      }]} />
       <Hero
-        title={`Movers in ${location.name}, FL`}
+        title={`${location.adjective} Movers in ${location.name}, FL`}
         subtitle={location.description}
       />
 
-      <Breadcrumbs items={[{ label: "Areas served", href: "/areas-served" }, { label: location.name, href: path }]} />
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-2">
               <h2 className="text-2xl font-bold text-dark mb-6">
-                Why Choose Freedom Movers for Your {location.name} Move?
+                Why Choose Freedom Moving for Your {location.name} Move?
               </h2>
               <div className="space-y-4 mb-12">
                 {location.highlights.map((h) => (
@@ -97,7 +86,7 @@ export default async function LocationPage({ params }: Props) {
               <p className="text-gray-600 mb-6">
                 As a family-owned full-service moving company, we offer comprehensive
                 moving solutions for {location.name} residents. Whether you&apos;re moving across the street
-                or across Broward, our trained professional crews handle every detail.
+                or across the state, our trained professional crews handle every detail.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
                 {services.map((s) => {
@@ -124,7 +113,7 @@ export default async function LocationPage({ params }: Props) {
                 About Moving in {location.name}, FL
               </h2>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                {planning.intro}
+                {location.aboutCommunity}
               </p>
 
               {/* Zip codes */}
@@ -155,11 +144,6 @@ export default async function LocationPage({ params }: Props) {
                   </div>
                 </div>
               )}
-
-              <h2 className="mb-3 text-2xl font-bold">{planning.question}</h2>
-              <p className="mb-4 text-gray-700">{planning.answer}</p>
-              {planning.source && <a className="mb-4 inline-block underline" href={planning.source}>Local reference for {location.name}</a>}
-              <p className="mb-8"><Link className="underline" href="/blog/moving-costs-miramar">Compare the factors that affect a moving quote</Link></p>
 
               {/* FAQs */}
               {location.faqs && location.faqs.length > 0 && (
@@ -199,7 +183,6 @@ export default async function LocationPage({ params }: Props) {
                   View All Areas →
                 </Link>
               </div>
-              <RelatedCaseStudies city={slug} />
             </div>
 
             {/* Sidebar */}
@@ -209,19 +192,19 @@ export default async function LocationPage({ params }: Props) {
                   <h3 className="font-bold text-dark text-lg mb-4">
                     Free Estimate for Your {location.name} Move
                   </h3>
-                  <QuoteLinks />
+                  <ContactForm compact />
                 </div>
 
-                <div className="bg-[#465b2c] rounded-xl p-6 text-white">
+                <div className="bg-primary rounded-xl p-6 text-white">
                   <h3 className="font-bold text-lg mb-2">Ready to Move?</h3>
-                  <p className="text-white text-sm mb-4">
+                  <p className="text-white/80 text-sm mb-4">
                     Call us today for a free, no-obligation estimate.
                   </p>
                   <a
-                    href={phoneHref}
+                    href="tel:+12674149751"
                     className="block text-center bg-accent text-dark font-bold py-3 rounded-lg hover:bg-accent-light transition"
                   >
-                    Call {business.phone}
+                    📞 (267) 414-9751
                   </a>
                 </div>
               </div>

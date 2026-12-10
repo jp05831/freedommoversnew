@@ -56,7 +56,7 @@ export default function ContactInfoPage() {
         HOW CAN WE REACH YOU?
       </h1>
       <p className="text-gray-500 mt-2">
-        Add contact details for your planning summary. The planner does not send a request.
+        Share your contact details and we&apos;ll reach out to confirm your move and next steps.
       </p>
 
       <div className="mt-8 space-y-4">

@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { business, phoneHref } from "@/data/business";
 import { useState } from "react";
 import { services } from "@/data/services";
 import { locations } from "@/data/locations";
@@ -13,44 +11,41 @@ export default function Navbar() {
   const [areasOpen, setAreasOpen] = useState(false);
 
   return (
-    <nav aria-label="Main navigation" className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+    <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 lg:h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image
-              src={business.displayLogo}
-              width={96}
-              height={48}
-              alt={business.name}
-              preload
+            <img
+              src="/images/logo.png"
+              alt="Freedom Moving"
               className="h-10 lg:h-12 w-auto"
             />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden xl:flex items-center justify-end flex-1 ml-12">
+          <div className="hidden lg:flex items-center justify-end flex-1 ml-12">
             <div className="flex items-center gap-12 mr-auto ml-8">
               {/* Services Dropdown */}
               <div
                 className="relative"
+                onMouseEnter={() => setServicesOpen(true)}
                 onMouseLeave={() => setServicesOpen(false)}
-                onKeyDown={(event) => { if (event.key === "Escape") setServicesOpen(false); }}
               >
-                <button type="button" aria-expanded={servicesOpen} onClick={() => setServicesOpen(!servicesOpen)} className="text-dark hover:text-primary transition font-semibold text-base flex items-center gap-1">
+                <button className="text-dark hover:text-primary transition font-semibold text-base flex items-center gap-1">
                   Services
-                  <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
                 {servicesOpen && (
                   <div className="absolute top-full left-0 mt-0 pt-2 z-[100]">
-                    <div className="bg-[#465b2c] rounded-lg shadow-lg py-2 w-56">
+                    <div className="bg-primary rounded-lg shadow-lg py-2 w-56">
                       {services.map((s) => (
                         <Link
                           key={s.slug}
                           href={`/services/${s.slug}`}
-                          className="block px-4 py-2 text-sm text-white hover:bg-[#e5ecd9] hover:text-dark transition"
+                          className="block px-4 py-2 text-sm text-white/90 hover:bg-accent hover:text-dark transition"
                         >
                           {s.name}
                         </Link>
@@ -65,24 +60,21 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => setAreasOpen(true)}
                 onMouseLeave={() => setAreasOpen(false)}
-                onKeyDown={(event) => { if (event.key === "Escape") setAreasOpen(false); }}
               >
-                <div className="flex items-center gap-1">
-                  <Link href="/areas-served" className="font-semibold text-dark hover:text-primary">Areas Served</Link>
-                  <button type="button" aria-label="Toggle service areas" aria-expanded={areasOpen} onClick={() => setAreasOpen(!areasOpen)} className="grid min-h-8 min-w-8 place-items-center">
-                    <svg aria-hidden="true" className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                </div>
+                <Link href="/areas-served" className="text-dark hover:text-primary transition font-semibold text-base flex items-center gap-1">
+                  Areas Served
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </Link>
                 {areasOpen && (
                   <div className="absolute top-full left-0 mt-0 pt-2 z-[100]">
-                    <div className="bg-[#465b2c] rounded-lg shadow-lg py-2 w-56">
+                    <div className="bg-primary rounded-lg shadow-lg py-2 w-56">
                       {locations.map((loc) => (
                         <Link
                           key={loc.slug}
                           href={`/areas-served/${loc.slug}`}
-                          className="block px-4 py-2 text-sm text-white hover:bg-[#e5ecd9] hover:text-dark transition"
+                          className="block px-4 py-2 text-sm text-white/90 hover:bg-accent hover:text-dark transition"
                         >
                           {loc.name}
                         </Link>
@@ -90,7 +82,7 @@ export default function Navbar() {
                       <div className="border-t border-white/20 mt-1 pt-1">
                         <Link
                           href="/areas-served"
-                          className="block px-4 py-2 text-sm font-semibold text-white hover:bg-[#e5ecd9] hover:text-dark transition"
+                          className="block px-4 py-2 text-sm font-semibold text-accent hover:bg-accent hover:text-dark transition"
                         >
                           View All Areas →
                         </Link>
@@ -107,13 +99,13 @@ export default function Navbar() {
                 Contact
               </Link>
               <Link href="/blog" className="text-dark hover:text-primary transition font-semibold text-base">
-                Moving guides
+                Blog
               </Link>
             </div>
 
             <div className="flex items-center gap-5">
               <a
-                href={phoneHref}
+                href="tel:+12674149751"
                 className="text-primary hover:text-accent transition font-bold text-xl whitespace-nowrap flex items-center gap-1.5 mt-[1px]"
               >
                 <svg
@@ -124,24 +116,23 @@ export default function Navbar() {
                 >
                   <path d="M6.6 10.8a15.05 15.05 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.12.37 2.33.56 3.6.56a1 1 0 011 1V21a1 1 0 01-1 1C10.3 22 2 13.7 2 3a1 1 0 011-1h3.5a1 1 0 011 1c0 1.27.19 2.48.56 3.6a1 1 0 01-.24 1l-2.22 2.2z"/>
                 </svg>
-                {business.phone}
+                (267) 414-9751
               </a>
 
               <Link
-                href="/estimate"
+                href="/book-online"
                 className="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-primary-dark transition shadow-sm whitespace-nowrap"
               >
-                FREE QUOTE
+                BOOK NOW
               </Link>
             </div>
           </div>
 
           {/* Mobile Hamburger */}
           <button
-            className="min-h-11 min-w-11 xl:hidden p-2"
+            className="lg:hidden p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
           >
             <svg className="w-6 h-6 text-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileOpen ? (
@@ -156,7 +147,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="xl:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto">
           <div className="px-4 py-4 space-y-3">
             <div>
               <p className="font-medium text-dark mb-2">Services</p>
@@ -206,15 +197,15 @@ export default function Navbar() {
             <Link href="/blog" className="block font-medium text-dark hover:text-primary" onClick={() => setMobileOpen(false)}>
               Blog
             </Link>
-            <a href={phoneHref} className="block font-bold text-primary text-lg">
-              📞 CALL {business.phone}
+            <a href="tel:+12674149751" className="block font-bold text-primary text-lg">
+              📞 CALL (267) 414-9751
             </a>
             <Link
-              href="/estimate"
+              href="/book-online"
               className="block text-center bg-primary text-white px-5 py-2.5 rounded-lg font-semibold"
               onClick={() => setMobileOpen(false)}
             >
-              FREE QUOTE
+              BOOK NOW
             </Link>
           </div>
         </div>

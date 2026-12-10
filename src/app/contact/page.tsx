@@ -1,10 +1,13 @@
-import { pageMetadata } from "@/lib/seo";
-import { business, phoneHref } from "@/data/business";
+import { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import { Phone, MapPin, Clock } from "lucide-react";
 
-export const metadata = pageMetadata("/contact", "Contact Our Miramar Movers", "Contact Freedom Movers for a free moving estimate or questions about residential and commercial moves in Miramar and Broward County.");
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Get in touch with Freedom Moving for a free moving estimate. Serving Miramar, Broward County, and surrounding South Florida communities.",
+};
 
 export default function ContactPage() {
   return (
@@ -30,8 +33,8 @@ export default function ContactPage() {
                 <Phone className="w-7 h-7 text-primary" />
               </div>
               <h3 className="font-bold text-dark text-lg mb-2">Phone</h3>
-              <a href={phoneHref} className="text-[#354722] hover:underline text-lg">
-                {business.phone}
+              <a href="tel:+12674149751" className="text-primary hover:underline text-lg">
+                (267) 414-9751
               </a>
             </div>
 
@@ -51,8 +54,8 @@ export default function ContactPage() {
                 <Clock className="w-7 h-7 text-primary" />
               </div>
               <h3 className="font-bold text-dark text-lg mb-2">Business Hours</h3>
-              <p className="text-gray-600">{business.hours[0]}</p>
-              <p className="text-gray-600">{business.hours[1]}</p>
+              <p className="text-gray-600">Mon–Sat: 7 AM – 7 PM</p>
+              <p className="text-gray-600">Sun: By Appointment</p>
             </div>
           </div>
 
@@ -60,16 +63,29 @@ export default function ContactPage() {
           <div className="text-center bg-primary/5 rounded-2xl p-10 border border-primary/10">
             <h2 className="text-2xl font-bold text-dark mb-4">Get Your Free Estimate</h2>
             <p className="text-gray-600 mb-6 max-w-lg mx-auto">
-              Ready to get started? See what details to have ready for a free, no-obligation moving estimate.
+              Ready to get started? Book your free, no-obligation moving estimate online in just a few minutes.
             </p>
             <Link
-              href="/estimate"
+              href="/book-online"
               className="inline-block bg-primary text-white font-semibold px-8 py-4 rounded-xl text-lg hover:bg-primary/90 transition-colors"
             >
               Get Your Free Estimate
             </Link>
           </div>
 
+          {/* Google Map - Miramar */}
+          <div className="mt-12 rounded-xl overflow-hidden border border-gray-200">
+            <iframe
+              src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCWEkCFDamQ_QuMIR1TYqOyEwGfuj63mK8&q=Miramar,+FL"
+              width="100%"
+              height="350"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Freedom Moving Service Area - Miramar Florida"
+            />
+          </div>
         </div>
       </section>
     </>

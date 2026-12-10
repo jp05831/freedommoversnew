@@ -1,16 +1,14 @@
 import Link from "next/link";
-import Image from "next/image";
-import { business, phoneHref } from "@/data/business";
 import { services } from "@/data/services";
+import { socials } from "@/data/socials";
 
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "About Us", href: "/about" },
   { name: "Contact", href: "/contact" },
-  { name: "Free Quote", href: "/estimate" },
+  { name: "Book Online", href: "/book-online" },
   { name: "Areas Served", href: "/areas-served" },
-  { name: "Moving guides", href: "/blog" },
-  { name: "Moving tools", href: "/moving-tools" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const topAreas = [
@@ -31,11 +29,9 @@ export default function Footer() {
           <div>
             {/* Logo + Phone */}
             <div className="mb-4">
-              <Image
-                src={business.displayLogo}
-              width={600}
-              height={300}
-                alt={business.name}
+              <img
+                src="/images/logo.png"
+                alt="Freedom Moving"
                 className="h-6 w-auto"
               />
             </div>
@@ -46,21 +42,44 @@ export default function Footer() {
 
             <div className="space-y-1.5 text-sm text-gray-400 mb-4">
               <p>Serving Miramar, Broward County &amp; South Florida</p>
-              <p>{business.hours.join(" | ")}</p>
+              <p>Mon–Sat: 7 AM – 7 PM &nbsp;|&nbsp; Sun: By Appointment</p>
             </div>
 
             {/* Social Icons */}
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <a href={phoneHref} className="text-white font-bold text-lg hover:text-accent transition whitespace-nowrap w-full md:w-auto mt-2 md:mt-0">
-                {business.phone}
+              {socials.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  className="text-gray-500 hover:text-accent transition"
+                >
+                  {s.icon}
+                </a>
+              ))}
+              <div className="h-5 w-px bg-gray-700 hidden md:block" />
+              <a href="tel:+12674149751" className="text-white font-bold text-lg hover:text-accent transition whitespace-nowrap w-full md:w-auto mt-2 md:mt-0">
+                (267) 414-9751
               </a>
             </div>
 
+            {/* Service area badge */}
+            <div className="inline-flex items-center gap-2 bg-gray-800 px-4 py-2.5 rounded-lg">
+              <div className="flex items-center justify-center w-8 h-8 bg-primary rounded text-white font-bold text-lg">
+                🏆
+              </div>
+              <div>
+                <p className="text-white text-xs font-semibold">Miramar Based</p>
+                <p className="text-gray-400 text-[10px]">Serving Broward County</p>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h2 className="text-white font-semibold mb-4">Quick Links</h2>
+            <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -74,7 +93,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h2 className="text-white font-semibold mb-4">Our Services</h2>
+            <h4 className="text-white font-semibold mb-4">Our Services</h4>
             <ul className="space-y-2">
               {services.map((s) => (
                 <li key={s.slug}>
@@ -88,7 +107,7 @@ export default function Footer() {
 
           {/* Areas Served */}
           <div>
-            <h2 className="text-white font-semibold mb-4">Areas Served</h2>
+            <h4 className="text-white font-semibold mb-4">Areas Served</h4>
             <ul className="space-y-2">
               {topAreas.map((area) => (
                 <li key={area.href}>
@@ -98,7 +117,7 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/areas-served" className="text-sm text-[#354722] hover:underline transition font-medium">
+                <Link href="/areas-served" className="text-sm text-accent hover:text-accent-light transition font-medium">
                   View All Areas →
                 </Link>
               </li>
@@ -107,9 +126,11 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} Freedom Movers. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Freedom Moving. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-accent transition">Privacy Policy</Link>
+            <span className="text-gray-700">|</span>
+            <Link href="/terms-and-conditions" className="hover:text-accent transition">Terms & Conditions</Link>
           </div>
         </div>
       </div>

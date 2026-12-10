@@ -1,7 +1,3 @@
-export const metadata = { title: "CRM", robots: { index: false, follow: false } };
-
-export default async function CRMLayout({ children }: { children: React.ReactNode }) {
-  if (process.env.NODE_ENV !== "development") return children;
-  const { CRMProvider } = await import("@/lib/crm/store");
-  return <CRMProvider>{children}</CRMProvider>;
-}
+import { CRMProvider } from "@/lib/crm/store";
+export const metadata = { title: "CRM | Freedom Moving", robots: { index: false, follow: false } };
+export default function CRMLayout({ children }: { children: React.ReactNode }) { return <CRMProvider>{children}</CRMProvider>; }

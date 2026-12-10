@@ -6,7 +6,7 @@ interface LocationCardProps {
   adjective?: string;
 }
 
-export default function LocationCard({ name, slug }: LocationCardProps) {
+export default function LocationCard({ name, slug, adjective }: LocationCardProps) {
   return (
     <Link
       href={`/areas-served/${slug}`}

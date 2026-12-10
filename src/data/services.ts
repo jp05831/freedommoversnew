@@ -12,19 +12,6 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: "commercial-moving",
-    name: "Commercial Moving",
-    shortName: "Commercial",
-    description: "Plan an office or small business move in Miramar and Broward County around building access, workstation inventory and your reopening schedule.",
-    shortDescription: "Office and business relocations planned around your building and work schedule.",
-    icon: "📦",
-    features: ["Office furniture and boxed inventory", "Room and workstation labeling", "Loading and delivery coordination"],
-    faqs: [
-      { question: "What should I have ready for an office moving estimate?", answer: "List the workstations, large items and building access at both addresses. Share the dates your staff needs to be operational and any restrictions on loading." },
-      { question: "Who should prepare computers and network equipment?", answer: "Ask your IT contact to back up, disconnect and label equipment. Confirm with your mover what is included and which items require separate handling." },
-    ],
-  },
-  {
     slug: "residential-moving",
     name: "Residential Moving",
     shortName: "Residential",
@@ -39,8 +26,8 @@ export const services: Service[] = [
       "Furniture disassembly and reassembly",
       "Floor and wall protection",
       "Careful handling of fragile items",
-      "Discuss extra stops when requesting an estimate",
-      "Date and crew availability confirmed when quoting",
+      "Storage available if needed",
+      "Same-day moves when available",
     ],
     faqs: [
       {
@@ -56,7 +43,7 @@ export const services: Service[] = [
       {
         question: "Are my belongings insured during the move?",
         answer:
-          "Ask for the written valuation and claims terms before booking, especially for high-value items. Check what your own policy covers separately.",
+          "Absolutely. We are fully licensed and insured. We offer basic valuation coverage included with every move, and additional coverage options are available for high-value items.",
       },
     ],
   },
@@ -104,10 +91,10 @@ export const services: Service[] = [
     features: [
       "Based in Miramar, Florida",
       "Efficient routing to save time",
-      "Crew and equipment planned for your inventory",
+      "Same-day service available",
       "Competitive local rates",
       "Full packing services available",
-      "Planning around property access",
+      "Storage options available",
     ],
     faqs: [
       {
@@ -118,7 +105,7 @@ export const services: Service[] = [
       {
         question: "How long does a typical local move take?",
         answer:
-          "Timing depends on the inventory, crew size, distance, stairs and parking at both stops. Share these details when you ask for an estimated move duration.",
+          "Most local moves for a 2-3 bedroom home take 4-8 hours. Smaller apartments can often be completed in 2-4 hours. We'll give you a time estimate based on your specific situation.",
       },
     ],
   },
@@ -144,7 +131,7 @@ export const services: Service[] = [
       {
         question: "Can you move a grand piano?",
         answer:
-          "Tell us the piano type, dimensions and stair access before requesting a quote. We can confirm whether your item and route can be accommodated.",
+          "Yes, we've moved hundreds of pianos including baby grands, grand pianos, and upright pianos. Our team uses specialized equipment and techniques to protect your instrument during transport.",
       },
       {
         question: "How do you protect antique furniture?",
@@ -159,14 +146,17 @@ export const services: Service[] = [
     shortName: "Long Distance",
     heroImage: "/images/longdistance-hero.jpg",
     description:
-      "Planning a longer move from South Florida? Send your pickup and delivery locations, inventory and date so Freedom Movers can confirm route availability and explain the next steps.",
+      "Moving out of state or across the country? Our long distance moving services ensure your belongings arrive safely at your new home, no matter the distance. We handle all the logistics so you can focus on your new adventure.",
     shortDescription:
-      "Ask about route availability, written estimates and delivery windows for a longer move.",
+      "Professional long distance moves with careful handling and reliable delivery schedules.",
     icon: "🚚",
     features: [
-      "Route and availability review",
-      "Inventory and access planning",
-      "Discussion of pickup and delivery windows",
+      "Interstate moving expertise",
+      "Dedicated truck for your belongings",
+      "Tracking and communication throughout",
+      "Flexible delivery windows",
+      "Full packing and unpacking available",
+      "Licensed for interstate moves",
     ],
     faqs: [
       {
@@ -177,7 +167,7 @@ export const services: Service[] = [
       {
         question: "How long does a long distance move take?",
         answer:
-          "Ask for the pickup and delivery windows in writing once the route and availability are confirmed. Travel distance, load size and access at each address affect scheduling.",
+          "Delivery times depend on distance and logistics. Most moves within the East Coast take 2-5 days. Cross-country moves may take 7-14 days. We'll provide a delivery window with your quote.",
       },
     ],
   },

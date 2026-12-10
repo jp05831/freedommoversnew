@@ -1,4 +1,3 @@
-import { business, phoneHref } from "@/data/business";
 import Link from "next/link";
 
 interface SplitHeroProps {
@@ -52,10 +51,10 @@ export default function SplitHero({ title, subtitle, image }: SplitHeroProps) {
               GET A FREE ESTIMATE
             </Link>
             <a
-              href={phoneHref}
+              href="tel:+12674149751"
               className="inline-flex items-center justify-center bg-white/10 backdrop-blur text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-lg hover:bg-white/20 transition border border-white/20 text-base sm:text-lg"
             >
-              Call {business.phone}
+              CALL (267) 414-9751
             </a>
           </div>
         </div>
@@ -80,10 +79,10 @@ export default function SplitHero({ title, subtitle, image }: SplitHeroProps) {
                 GET A FREE ESTIMATE
               </Link>
               <a
-                href={phoneHref}
+                href="tel:+12674149751"
                 className="inline-flex items-center justify-center bg-white/10 backdrop-blur text-white font-bold px-8 py-4 rounded-lg hover:bg-white/20 transition border border-white/20 text-lg"
               >
-                Call {business.phone}
+                CALL (267) 414-9751
               </a>
             </div>
           </div>

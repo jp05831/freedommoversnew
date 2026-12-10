@@ -2,7 +2,6 @@
 
 import { useBooking } from "@/context/BookingContext";
 import Link from "next/link";
-import { business, phoneHref } from "@/data/business";
 
 export default function ConfirmationPage() {
   const { data, reset } = useBooking();
@@ -13,9 +12,29 @@ export default function ConfirmationPage() {
 
   return (
     <div className="text-center">
-      <h1 className="text-3xl font-bold text-dark">Your move details</h1>
-      <p className="mx-auto mt-4 max-w-lg text-gray-700">Review the details below, then call to confirm availability and request an estimate. This summary stays on this page until you leave the planner.</p>
-      <a className="mt-4 inline-block rounded-lg bg-[#465b2c] px-5 py-3 font-bold text-white" href={phoneHref}>Call {business.phone}</a>
+      {/* Checkmark animation */}
+      <div className="mx-auto w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-6">
+        <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+
+      <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-dark tracking-tight leading-tight">
+        THANK YOU{data.firstName ? `, ${data.firstName.toUpperCase()}` : ""}!
+      </h1>
+
+      <div className="mt-6 text-gray-600 leading-relaxed max-w-lg mx-auto space-y-3">
+        <p className="text-lg">You&apos;re all set — we&apos;ll take it from here.</p>
+        <p>
+          One of our team members will be reaching out shortly to confirm availability and go over the details of your move. Keep an eye out for our call.
+        </p>
+        {data.email && (
+          <p>
+            In the meantime, you&apos;ll receive a confirmation email at:{" "}
+            <span className="font-semibold text-dark">{data.email}</span>
+          </p>
+        )}
+      </div>
 
       {/* Request Summary */}
       <div className="mt-8 bg-gray-50 rounded-xl border border-gray-200 p-6 max-w-md mx-auto text-left">

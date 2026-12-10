@@ -4,7 +4,7 @@ import { useBooking } from "@/context/BookingContext";
 import { useRouter } from "next/navigation";
 
 export default function BookingMethodPage() {
-  const { update } = useBooking();
+  const { data, update } = useBooking();
   const router = useRouter();
 
   const select = (method: "online" | "call") => {
@@ -37,8 +37,8 @@ export default function BookingMethodPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
           </div>
-          <span className="font-bold text-dark text-lg">Review details before calling</span>
-          <span className="text-sm text-gray-500 text-center">See your summary and call when you’re ready</span>
+          <span className="font-bold text-dark text-lg">Call Me Now</span>
+          <span className="text-sm text-gray-500 text-center">We&apos;ll reach out to go over the details with you</span>
         </button>
 
         <button
@@ -50,8 +50,8 @@ export default function BookingMethodPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <span className="font-bold text-dark text-lg">Continue planning</span>
-          <span className="text-sm text-gray-500 text-center">Add a moving date and property details</span>
+          <span className="font-bold text-dark text-lg">Get Estimate Online</span>
+          <span className="text-sm text-gray-500 text-center">Continue online and get an instant estimate now</span>
         </button>
       </div>
 

@@ -1,9 +1,27 @@
-import { pageMetadata } from "@/lib/seo";
+import { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import LocationCard from "@/components/LocationCard";
-import { getAllNeighborhoods, locations } from "@/data/locations";
+import { locations } from "@/data/locations";
 
-export const metadata = pageMetadata("/areas-served", "Broward County Moving Service Areas", "Explore Freedom Movers’ service areas in Miramar, Pembroke Pines, Weston, Davie and other Broward County communities.");
+export const metadata: Metadata = {
+  title: "Areas Served | Freedom Moving",
+  description:
+    "Freedom Moving proudly serves Miramar, Pembroke Pines, Hollywood, Fort Lauderdale, Davie, Plantation, Sunrise, Weston, and Broward County, Florida.",
+};
+
+/** Featured communities shown on the main areas-served page */
+const featuredCommunities = [
+  { name: "Silver Shores", citySlug: "miramar", anchor: "silver-shores" },
+  { name: "Monarch Lakes", citySlug: "miramar", anchor: "monarch-lakes" },
+  { name: "Vizcaya", citySlug: "miramar", anchor: "vizcaya" },
+  { name: "Chapel Trail", citySlug: "pembroke-pines", anchor: "chapel-trail" },
+  { name: "Pembroke Falls", citySlug: "pembroke-pines", anchor: "pembroke-falls" },
+  { name: "Century Village", citySlug: "pembroke-pines", anchor: "century-village" },
+  { name: "Hollywood Hills", citySlug: "hollywood", anchor: "hollywood-hills" },
+  { name: "Emerald Hills", citySlug: "hollywood", anchor: "emerald-hills" },
+  { name: "Hollywood Beach", citySlug: "hollywood", anchor: "hollywood-beach" },
+];
 
 export default function AreasServedPage() {
   return (
@@ -42,7 +60,7 @@ export default function AreasServedPage() {
             communities and neighborhoods throughout Broward County.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-            {getAllNeighborhoods().map((c) => (
+            {featuredCommunities.map((c) => (
               <a
                 key={`${c.citySlug}-${c.anchor}`}
                 href={`/areas-served/${c.citySlug}#${c.anchor}`}
