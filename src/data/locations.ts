@@ -12,16 +12,16 @@ export const cityNeighborhoods: Record<string, CityNeighborhoodSection> = {
   miramar: { heading: "Areas We Serve in Miramar, FL", intro: "Professional residential and commercial moving throughout Miramar.", neighborhoods: [
     { name: "Silver Shores", anchor: "silver-shores", description: "Residential communities in west Miramar with single-family homes and townhomes." },
     { name: "Monarch Lakes", anchor: "monarch-lakes", description: "A gated community near I-75 with convenient regional access." },
-    { name: "Vizcaya", anchor: "vizcaya", description: "A family-oriented Miramar community with varied home styles." },
+    { name: "Vizcaya", anchor: "vizcaya", description: "For a move in Vizcaya, confirm the truck entrance and where loading is allowed." },
   ]},
   "pembroke-pines": { heading: "Areas We Serve in Pembroke Pines, FL", intro: "Local moving help across Pembroke Pines and nearby communities.", neighborhoods: [
     { name: "Chapel Trail", anchor: "chapel-trail", description: "West Pembroke Pines neighborhoods near parks and schools." },
-    { name: "Pembroke Falls", anchor: "pembroke-falls", description: "A large gated community with coordinated move-in requirements." },
-    { name: "Century Village", anchor: "century-village", description: "Condo moves handled with careful building and elevator coordination." },
+    { name: "Pembroke Falls", anchor: "pembroke-falls", description: "Ask property management which access and move-in rules apply to your address." },
+    { name: "Century Village", anchor: "century-village", description: "Ask the building office whether there is a separate service elevator or loading area." },
   ]},
   hollywood: { heading: "Areas We Serve in Hollywood, FL", intro: "Moving services from Hollywood Beach to the western neighborhoods.", neighborhoods: [
     { name: "Hollywood Hills", anchor: "hollywood-hills", description: "Established residential streets close to central Hollywood." },
-    { name: "Emerald Hills", anchor: "emerald-hills", description: "Homes, condos, and businesses near major Broward corridors." },
+    { name: "Emerald Hills", anchor: "emerald-hills", description: "Share driveway or building access details when requesting an estimate." },
     { name: "Hollywood Beach", anchor: "hollywood-beach", description: "Condo and coastal moves requiring building-access planning." },
   ]},
 };
@@ -39,7 +39,7 @@ const base: Array<[string,string,string,string[]]> = [
 
 export const locations: Location[] = base.map(([slug,name,adjective,zipCodes]) => ({
   slug, name, adjective,
-  description: `Freedom Moving provides careful, dependable residential and commercial moving services throughout ${name} and Broward County.`,
+  description: `Plan a residential or commercial move in ${name}. See how local access, parking and loading arrangements affect your estimate.`,
   highlights: ["Family-owned and operated", "Residential and commercial moves", "Packing help available", "Careful, professional crews"],
   aboutCommunity: `${name} is part of the diverse and fast-growing Broward County community. From houses and townhomes to high-rise condos and offices, our team plans around property access, elevators, gates, parking, and South Florida weather to keep moves running smoothly.`,
   zipCodes,

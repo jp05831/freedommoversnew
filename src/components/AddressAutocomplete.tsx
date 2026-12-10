@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 
-const GOOGLE_MAPS_API_KEY = "AIzaSyCWEkCFDamQ_QuMIR1TYqOyEwGfuj63mK8";
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY;
 
 let loadPromise: Promise<void> | null = null;
 
 function loadGoogleMaps(): Promise<void> {
+  if (!GOOGLE_MAPS_API_KEY) return Promise.reject(new Error("Autocomplete is not configured"));
   if (loadPromise) return loadPromise;
-  if (typeof window !== "undefined" && (window as any).google?.maps?.places) {
+  if (typeof window !== "undefined" && window.google?.maps?.places) {
     return Promise.resolve();
   }
   loadPromise = new Promise((resolve, reject) => {

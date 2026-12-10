@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useState, useMemo } from "react";
 
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -29,10 +30,13 @@ export default function EstimateWizard({ hero = false }: { hero?: boolean }) {
   const [toZip, setToZip] = useState("");
   const [moveDate, setMoveDate] = useState("");
   const [phone, setPhone] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
+  const [started, setStarted] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [submissionKey] = useState(() => typeof window === "undefined" ? "" : crypto.randomUUID());
   const [touched, setTouched] = useState({ fromZip: false, toZip: false, moveDate: false, phone: false });
 
   const today = new Date();
@@ -76,14 +80,29 @@ export default function EstimateWizard({ hero = false }: { hero?: boolean }) {
   const toZipValid = isValidZip(toZip);
   const canSubmit = fromZipValid && toZipValid && moveDate && phoneValid && consent;
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setTouched({ fromZip: true, toZip: true, moveDate: true, phone: true });
     if (!canSubmit) return;
-    setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
+    setSubmitting(true); setSubmitError("");
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          submissionKey,
+          phone,
+          origin: fromZip,
+          destination: toZip,
+          moveDate,
+          source: "Website",
+          notes: "Customer consented to contact through the website form.",
+        }),
+      });
+      if (!response.ok) throw new Error();
       setSubmitted(true);
-    }, 2200);
+      trackEvent("generate_lead");
+    } catch { setSubmitError("We couldn’t submit your request. Please call us instead."); }
+    finally { setSubmitting(false); }
   };
 
   if (submitting) {
@@ -155,6 +174,7 @@ export default function EstimateWizard({ hero = false }: { hero?: boolean }) {
       <div className="p-4 md:p-6 lg:p-8">
         <p className="text-gray-400 text-sm font-bold mb-4 md:mb-6">Tell us a few details to get started.</p>
 
+        {submitError && <p role="alert" className="mb-4 text-sm text-red-700">{submitError}</p>}
         <div className="space-y-4">
           {/* Zip codes */}
           <div className="grid grid-cols-2 gap-3 md:gap-4">
@@ -163,7 +183,13 @@ export default function EstimateWizard({ hero = false }: { hero?: boolean }) {
               <input
                 type="text"
                 value={fromZip}
-                onChange={(e) => setFromZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                onFocus={() => {
+                if (!started) {
+                  trackEvent("quote_start");
+                  setStarted(true);
+                }
+              }}
+              onChange={(e) => setFromZip(e.target.value.replace(/\D/g, "").slice(0, 5))}
                 onBlur={() => setTouched((t) => ({ ...t, fromZip: true }))}
                 placeholder="18960"
                 className={`w-full px-3.5 py-2.5 rounded-lg border outline-none transition text-sm focus:ring-2 ${

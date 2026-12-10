@@ -1,15 +1,22 @@
+import { business, phoneHref } from "@/data/business";
+import { RelatedCaseStudies } from "@/components/CaseStudies";
+import { servicePlanning } from "@/data/service-planning";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import FAQ from "@/components/FAQ";
-import ContactForm from "@/components/ContactForm";
+import { Breadcrumbs, JsonLd, QuoteLinks } from "@/components/SeoContent";
+import { absoluteUrl, pageMetadata, publisher, webPage } from "@/lib/seo";
+
 import { services, getService } from "@/data/services";
 import { locations } from "@/data/locations";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -19,10 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
-    title: `${service.name} in Miramar & Broward County, FL`,
-    description: service.description,
-  };
+  return pageMetadata(`/services/${slug}`, `${service.name} in Miramar & Broward County, FL`, service.description);
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -30,12 +34,21 @@ export default async function ServicePage({ params }: Props) {
   const service = getService(slug);
   if (!service) notFound();
 
+  const path = `/services/${slug}`;
+  const serviceId = `${absoluteUrl(path)}#service`;
+  const planning = servicePlanning[slug];
   const otherServices = services.filter((s) => s.slug !== slug);
 
   return (
     <>
-      <Hero title={service.name} subtitle={service.description} showCTA={true} />
+      <JsonLd nodes={[webPage(path, service.name, { "@id": serviceId }), {
+        "@type": "Service", "@id": serviceId, url: absoluteUrl(path), name: service.name,
+        description: service.description, provider: publisher,
+        areaServed: locations.map(({ name }) => ({ "@type": "City", name })),
+      }]} />
+      <Hero title={`${service.name} in Miramar & Broward County`} subtitle={service.description} showCTA={true} />
 
+      <Breadcrumbs items={[{ label: "Moving services", href: "/services" }, { label: service.name, href: path }]} />
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -53,23 +66,11 @@ export default async function ServicePage({ params }: Props) {
                 ))}
               </div>
 
-              <h2 className="text-2xl font-bold text-dark mb-6">
-                Why Choose Freedom Moving for {service.name}?
-              </h2>
-              <div className="prose prose-gray max-w-none mb-12">
-                <p>
-                  Freedom Moving is a trusted choice for {service.name.toLowerCase()} in Broward County. Our family-owned company takes pride in every
-                  move, treating your belongings as if they were our own.
-                </p>
-                <p>
-                  We&apos;re backed by satisfied customers and now serve
-                  Miramar, Broward County, and surrounding South Florida communities. Our trained, professional crews arrive on time, communicate clearly, and finish the job right.
-                </p>
-                <p>
-                  Whether you need full-service packing, specialty item handling, or help with a complex move,
-                  we have the expertise to make your move stress-free.
-                </p>
-              </div>
+              <h2 className="mb-3 text-2xl font-bold">How to plan your move</h2>
+              <p className="mb-6 text-gray-700">{planning.process}</p>
+              <h2 className="mb-3 text-2xl font-bold">What affects your estimate?</h2>
+              <p className="mb-3 text-gray-700">{planning.cost}</p>
+              <Link className="mb-10 inline-block underline" href="/blog/moving-costs-miramar">Read our guide to moving costs</Link>
 
               {/* Areas We Serve */}
               <div className="mb-12">
@@ -100,6 +101,7 @@ export default async function ServicePage({ params }: Props) {
                   <FAQ items={service.faqs} />
                 </>
               )}
+              <RelatedCaseStudies service={slug} />
             </div>
 
             {/* Sidebar */}
@@ -107,7 +109,7 @@ export default async function ServicePage({ params }: Props) {
               <div className="lg:sticky lg:top-24 space-y-6">
                 <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
                   <h3 className="font-bold text-dark text-lg mb-4">Get a Free Estimate</h3>
-                  <ContactForm compact />
+                  <QuoteLinks />
                 </div>
 
                 <div className="bg-white rounded-xl p-6 border border-gray-100">
@@ -125,16 +127,16 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 </div>
 
-                <div className="bg-primary rounded-xl p-6 text-white">
+                <div className="bg-[#465b2c] rounded-xl p-6 text-white">
                   <h3 className="font-bold text-lg mb-2">Need Help Now?</h3>
-                  <p className="text-white/80 text-sm mb-4">
+                  <p className="text-white text-sm mb-4">
                     Call us for immediate assistance with your move.
                   </p>
                   <a
-                    href="tel:+12674149751"
+                    href={phoneHref}
                     className="block text-center bg-accent text-dark font-bold py-3 rounded-lg hover:bg-accent-light transition"
                   >
-                    📞 (267) 414-9751
+                    Call {business.phone}
                   </a>
                 </div>
               </div>

@@ -1,6 +1,8 @@
 import { ArrowRight, Phone } from "lucide-react";
 import EstimateWizard from "@/components/EstimateWizard";
-import { socials } from "@/data/socials";
+import EstimateCall from "@/components/EstimateCall";
+import { onlineIntakeEnabled } from "@/lib/intake";
+import { business, phoneHref } from "@/data/business";
 
 export default function HomeHero() {
   return (
@@ -12,10 +14,10 @@ export default function HomeHero() {
             FAMILY-OWNED. LOCALLY ROOTED.
           </div>
           <h1 id="moving-hero-title">
-            South Florida movers who <em>move with care.</em>
+            Your Trusted Local Movers <em>in Miramar, FL</em>
           </h1>
           <p>
-            <strong>A fresh start. A familiar team.</strong> Freedom Moving is your
+            <strong>A fresh start. A familiar team.</strong> {business.name} is your
             family-owned moving company in Miramar, serving Broward County and
             surrounding South Florida communities.
           </p>
@@ -25,34 +27,16 @@ export default function HomeHero() {
             careful hands, and people you can count on.
           </p>
           <div className="moving-hero-buttons">
-            <a className="moving-hero-call" href="tel:+12674149751">
-              <Phone size={17} aria-hidden="true" /> Call (267) 414-9751
+            <a className="moving-hero-call" href={phoneHref}>
+              <Phone size={17} aria-hidden="true" /> Call {business.phone}
             </a>
             <a className="moving-hero-cta" href="#hero-estimate">
               Get my free quote <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <div className="moving-hero-socials" aria-label="Find Freedom Moving online">
-            <p>GET TO KNOW YOUR MOVERS</p>
-            <div className="moving-hero-social-links">
-              {socials.filter((social) => social.name !== "Facebook").map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  className={`moving-hero-social moving-hero-social-${social.name.toLowerCase()}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="moving-hero-social-logo" aria-hidden="true">{social.icon}</span>
-                  <span><strong>{social.name}</strong><span>Visit our page</span></span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
         <div id="hero-estimate" className="moving-hero-estimate">
-          <EstimateWizard hero />
+          {onlineIntakeEnabled ? <EstimateWizard hero /> : <EstimateCall />}
         </div>
       </div>
     </section>

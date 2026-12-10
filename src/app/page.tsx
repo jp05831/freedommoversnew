@@ -1,7 +1,13 @@
 import HomeHero from "@/components/HomeHero";
 import Link from "next/link";
 import ServiceCard from "@/components/ServiceCard";
-import TestimonialSlider from "@/components/TestimonialSlider";
+import FAQ from "@/components/FAQ";
+import { JsonLd } from "@/components/SeoContent";
+import { business, phoneHref } from "@/data/business";
+import { pageMetadata, webPage } from "@/lib/seo";
+
+const homeTitle = "Miramar Movers | Local Moving Company | Freedom Movers";
+export const metadata = { ...pageMetadata("/", homeTitle, business.description), title: { absolute: homeTitle } };
 import LocationCard from "@/components/LocationCard";
 import { services } from "@/data/services";
 import { locations } from "@/data/locations";
@@ -9,53 +15,15 @@ import { locations } from "@/data/locations";
 export default function HomePage() {
   const topLocations = locations.slice(0, 8);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "Freedom Moving",
-    description:
-      "Family-owned moving company serving Miramar and Broward County, Florida. Residential, apartment, commercial, local, and senior moving services.",
-    url: "https://freedommovers.co",
-    telephone: "+12674149751",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Miramar",
-      addressRegion: "FL",
-      postalCode: "33025",
-      addressCountry: "US",
-    },
-    areaServed: {
-      "@type": "GeoCircle",
-      geoMidpoint: { "@type": "GeoCoordinates", latitude: 40.3101, longitude: -75.1299 },
-      geoRadius: "40000",
-    },
-    priceRange: "$$",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "200",
-    },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
+      <JsonLd nodes={[webPage("/", homeTitle)]} />
       <HomeHero />
 
       {/* South Florida service area section */}
       <section className="py-10 md:py-12 bg-primary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 text-white text-center md:text-left">
-            <div className="flex-shrink-0">
-              {/* Award badge placeholder - replace with actual image */}
-              <div className="w-20 h-20 md:w-24 md:h-24 bg-white/20 rounded-full flex items-center justify-center">
-                <span className="text-3xl md:text-4xl">🏆</span>
-              </div>
-            </div>
             <div>
               <h2 className="text-xl md:text-2xl lg:text-3xl font-bold mb-2">
                 Proudly Serving South Florida
@@ -72,7 +40,7 @@ export default function HomePage() {
       <section className="py-12 md:py-16 lg:py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-dark text-center mb-8 md:mb-12">
-            Why Choose Freedom Moving?
+            Why Choose Freedom Movers?
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {/* Family-Owned */}
@@ -115,16 +83,16 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Licensed & Insured */}
+            {/* Move-day planning */}
             <div className="text-center">
               <div className="mb-4 md:mb-5 flex justify-center">
                 <svg className="w-8 h-8 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
                 </svg>
               </div>
-              <h3 className="font-bold text-dark text-base md:text-lg mb-1 md:mb-2">Licensed & Insured</h3>
+              <h3 className="font-bold text-dark text-base md:text-lg mb-1 md:mb-2">Move-day planning</h3>
               <p className="text-gray-600 text-xs md:text-sm">
-                Fully licensed and insured, giving you peace of mind every step of your move.
+                We plan for loading access, stairs and large furniture before your move.
               </p>
             </div>
           </div>
@@ -150,15 +118,29 @@ export default function HomePage() {
               />
             ))}
           </div>
+          <p className="mt-6 text-center"><Link className="font-semibold underline" href="/services">Compare all moving services</Link></p>
         </div>
       </section>
 
-      <TestimonialSlider />
+      <section className="mx-auto max-w-5xl px-5 py-12">
+        <h2 className="mb-4 text-3xl font-bold">How your move works</h2>
+        <ol className="mb-10 list-decimal space-y-3 pl-5 text-gray-700">
+          <li>Tell us where you’re moving, your preferred date and what needs to go.</li>
+          <li>Review the estimate and confirm access, packing and furniture needs before move day.</li>
+          <li>On move day, point out fragile pieces and let the crew know where furniture and boxes should go.</li>
+        </ol>
+        <h2 className="mb-4 text-3xl font-bold">Questions about moving in Miramar</h2>
+        <FAQ items={[
+          { question: "How much do movers cost in Miramar?", answer: "Your quote depends on the inventory, moving distance, crew time, building access and packing needs. Share details for both addresses so the estimate accounts for stairs, elevators and truck access." },
+          { question: "How do I choose a mover in Broward County?", answer: "Check the mover’s registration for the type of move, compare written estimates on the same inventory and ask who will handle the job and how any extra charges are calculated." },
+          { question: "Can movers disassemble furniture?", answer: "Ask which pieces can be disassembled and reassembled when you request a quote. Share the dimensions and any manufacturer instructions for fragile or unusually large items." },
+        ]} />
+        <Link className="mt-5 inline-block underline" href="/blog">Explore moving guides and planning tools</Link>
+      </section>
 
       {/* Areas Served */}
       <section
-        className="py-12 md:py-16 lg:py-24 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/areas-bg.jpg')" }}
+        className="py-12 md:py-16 lg:py-24"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-dark text-center mb-4">
@@ -191,18 +173,18 @@ export default function HomePage() {
               Ready to Get Started?
             </h2>
             <p className="text-gray-600 mb-6">
-              Call us today for a free, no-obligation estimate or use the form above to get started online.
+              Call us today for a free, no-obligation estimate or review what information we’ll ask for.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4">
               <a
-                href="tel:+12674149751"
+                href={phoneHref}
                 className="inline-flex items-center justify-center bg-primary text-white font-bold px-6 md:px-8 py-3 md:py-4 rounded-lg hover:bg-primary-dark transition shadow-sm text-base md:text-lg w-full sm:w-auto"
               >
-                Call (267) 414-9751
+                Call {business.phone}
               </a>
-              <span className="text-gray-400">or</span>
+              <span className="text-gray-600">or</span>
               <a
-                href="/book-online"
+                href="/estimate"
                 className="inline-flex items-center justify-center bg-accent text-dark font-bold px-6 md:px-8 py-3 md:py-4 rounded-lg hover:bg-accent-dark transition shadow-sm text-base md:text-lg w-full sm:w-auto"
               >
                 GET YOUR FREE ESTIMATE
@@ -210,7 +192,7 @@ export default function HomePage() {
             </div>
             <div className="mt-8 text-sm text-gray-500">
               <p>Serving Miramar and Broward County, Florida</p>
-              <p>Mon–Sat: 7 AM – 7 PM &nbsp;|&nbsp; Sun: By Appointment</p>
+              <p>{business.hours.join(" | ")}</p>
             </div>
           </div>
         </div>

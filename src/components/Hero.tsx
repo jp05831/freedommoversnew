@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { business, phoneHref } from "@/data/business";
 
 interface HeroProps {
   title: string;
@@ -40,16 +41,16 @@ export default function Hero({ title, subtitle, showCTA = true, backgroundImage 
           {showCTA && (
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
               <Link
-                href="/book-online"
+                href="/estimate"
                 className="inline-flex items-center justify-center bg-white text-primary font-bold px-6 md:px-8 py-3 md:py-4 rounded-lg hover:bg-gray-100 transition shadow-lg text-sm md:text-lg"
               >
                 GET A FREE ESTIMATE
               </Link>
               <a
-                href="tel:+12674149751"
+                href={phoneHref}
                 className="inline-flex items-center justify-center bg-white/10 backdrop-blur text-white font-bold px-6 md:px-8 py-3 md:py-4 rounded-lg hover:bg-white/20 transition border border-white/20 text-sm md:text-lg"
               >
-                CALL (267) 414-9751
+                CALL {business.phone}
               </a>
             </div>
           )}
