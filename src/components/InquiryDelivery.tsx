@@ -1,8 +1,8 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { business } from "@/data/business";
 
-// The GitHub Pages export has no POST handler. Only the visitor can send the draft.
-export const staticSite = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+// Pages generates its own config without a POST handler. Require an explicit server build to POST.
+export const staticSite = process.env.NEXT_PUBLIC_INQUIRY_API_ENABLED !== "true";
 
 type RequestDetails = {
   kind: string;

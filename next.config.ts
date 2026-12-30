@@ -5,7 +5,7 @@ const exporting = process.env.GITHUB_PAGES === "true";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  env: { NEXT_PUBLIC_STATIC_EXPORT: String(exporting) },
+  env: { NEXT_PUBLIC_INQUIRY_API_ENABLED: String(!exporting) },
   compress: true,
   ...(exporting ? { output: "export" as const } : {
     async redirects() {
