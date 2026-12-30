@@ -8,7 +8,7 @@ let loadPromise: Promise<void> | null = null;
 
 function loadGoogleMaps(): Promise<void> {
   if (loadPromise) return loadPromise;
-  if (typeof window !== "undefined" && (window as any).google?.maps?.places) {
+  if (typeof google !== "undefined" && google.maps?.places) {
     return Promise.resolve();
   }
   loadPromise = new Promise((resolve, reject) => {
@@ -81,19 +81,19 @@ export default function AddressAutocomplete({
   }, [onChange, onPlaceSelect]);
 
   useEffect(() => {
-    if (!loaded || !inputRef.current || autocompleteRef.current) return;
+    if (!loaded || !inputRef.current || typeof google === "undefined" || !google.maps?.places) return;
 
-    const ac = new google.maps.places.Autocomplete(inputRef.current, {
+    const ac = autocompleteRef.current ?? new google.maps.places.Autocomplete(inputRef.current, {
       componentRestrictions: { country: "us" },
       types: ["address"],
       fields: ["address_components", "formatted_address"],
     });
 
-    ac.addListener("place_changed", handlePlaceChanged);
+    const listener = ac.addListener("place_changed", handlePlaceChanged);
     autocompleteRef.current = ac;
 
     return () => {
-      google.maps.event.clearInstanceListeners(ac);
+      listener.remove();
     };
   }, [loaded, handlePlaceChanged]);
 

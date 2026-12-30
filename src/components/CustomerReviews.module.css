@@ -1,0 +1,10 @@
+.section {
+  padding: clamp(44px, 5vw, 72px) 16px;
+  color: var(--reference-navy);
+  text-align: center;
+  background: white;
+}
+.inner { max-width: 1152px; margin-inline: auto; }
+.section .title { font-size: clamp(1.9rem, 3.3vw, 2.85rem); line-height: 1.12; font-weight: 800; letter-spacing: -.04em; }
+.description { margin-top: 12px; color: var(--body-copy); }
+.link { font-size: clamp(.83rem, 2.8vw, 1rem); }

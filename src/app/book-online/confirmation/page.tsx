@@ -13,8 +13,8 @@ export default function ConfirmationPage() {
   return (
     <div className="text-center">
       {/* Checkmark animation */}
-      <div className="mx-auto w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mb-6">
-        <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="mx-auto w-20 h-20 rounded-full bg-primary-light flex items-center justify-center mb-6">
+        <svg className="w-10 h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
         </svg>
       </div>
@@ -24,16 +24,7 @@ export default function ConfirmationPage() {
       </h1>
 
       <div className="mt-6 text-gray-600 leading-relaxed max-w-lg mx-auto space-y-3">
-        <p className="text-lg">You&apos;re all set — we&apos;ll take it from here.</p>
-        <p>
-          One of our team members will be reaching out shortly to confirm availability and go over the details of your move. Keep an eye out for our call.
-        </p>
-        {data.email && (
-          <p>
-            In the meantime, you&apos;ll receive a confirmation email at:{" "}
-            <span className="font-semibold text-dark">{data.email}</span>
-          </p>
-        )}
+        {data.reference ? <p className="text-lg">Your booking request was saved. Reference {data.reference}.</p> : <p>Start a new booking to send us your move details.</p>}
       </div>
 
       {/* Request Summary */}

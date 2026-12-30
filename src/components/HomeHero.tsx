@@ -1,59 +1,37 @@
-import { ArrowRight, Phone } from "lucide-react";
-import EstimateWizard from "@/components/EstimateWizard";
-import { socials } from "@/data/socials";
+import { MapPin, Star } from "lucide-react";
+import QuoteStart from "@/components/QuoteStart";
 
 export default function HomeHero() {
   return (
-    <section className="moving-hero" aria-labelledby="moving-hero-title">
-      <div className="moving-hero-layout">
-        <div className="moving-hero-copy">
-          <div className="moving-hero-badge">
-            <span className="moving-hero-badge-dot" />
-            FAMILY-OWNED. LOCALLY ROOTED.
-          </div>
+    <section className="reference-hero" aria-labelledby="moving-hero-title">
+      <div className="reference-hero-inner">
+        <div className="reference-hero-content">
+          <p className="home-label"><MapPin size={17} aria-hidden="true" /> Family-owned · Miramar, FL</p>
           <h1 id="moving-hero-title">
-            South Florida movers who <em>move with care.</em>
+            Fort Lauderdale Movers
+            <em>You Can <span>Count On</span></em>
           </h1>
-          <p>
-            <strong>A fresh start. A familiar team.</strong> Freedom Moving is your
-            family-owned moving company in Miramar, serving Broward County and
-            surrounding South Florida communities.
-          </p>
-          <p>
-            From the first box to the last piece of furniture, we handle the
-            details so you can settle into what comes next. Local knowledge,
-            careful hands, and people you can count on.
-          </p>
-          <div className="moving-hero-buttons">
-            <a className="moving-hero-call" href="tel:+12674149751">
-              <Phone size={17} aria-hidden="true" /> Call (267) 414-9751
-            </a>
-            <a className="moving-hero-cta" href="#hero-estimate">
-              Get my free quote <ArrowRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-          <div className="moving-hero-socials" aria-label="Find Freedom Moving online">
-            <p>GET TO KNOW YOUR MOVERS</p>
-            <div className="moving-hero-social-links">
-              {socials.filter((social) => social.name !== "Facebook").map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  className={`moving-hero-social moving-hero-social-${social.name.toLowerCase()}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="moving-hero-social-logo" aria-hidden="true">{social.icon}</span>
-                  <span><strong>{social.name}</strong><span>Visit our page</span></span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-          </div>
+          <p className="reference-hero-description">From packing to furniture setup, we handle home and office moves across Florida.</p>
         </div>
-        <div id="hero-estimate" className="moving-hero-estimate">
-          <EstimateWizard hero />
-        </div>
+        <QuoteStart />
+        <ul className="home-highlights">
+          <li>
+            <span><strong>County’s Best</strong>4 years in a row</span>
+          </li>
+          <li>
+            <a href="#customer-testimonials">
+              <span>
+                <span className="home-stars" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map(n => <Star key={n} fill="currentColor" strokeWidth={0} />)}
+                </span>
+                5-star Yelp reviews
+              </span>
+            </a>
+          </li>
+          <li>
+            <span><strong>Florida moves</strong>Local &amp; statewide</span>
+          </li>
+        </ul>
       </div>
     </section>
   );

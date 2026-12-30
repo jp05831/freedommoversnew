@@ -1,0 +1,15 @@
+.viewport { overflow: hidden; --direction: row; --offset: translateX(-50%); }
+.viewport[data-vertical=true] { --direction: column; --offset: translateY(-50%); }
+.track, .group { display: flex; flex-direction: var(--direction); }
+.track { width: max-content; animation: scroll var(--duration, 24s) linear infinite; }
+.viewport[data-vertical=true] .track { width: 100%; }
+.group { flex: none; gap: 1rem; padding-right: 1rem; }
+.viewport[data-vertical=true] .group { padding: 0 0 1rem; }
+.track[data-reverse=true] { animation-direction: reverse; }
+.viewport[data-hover=true]:hover .track, .viewport:focus-within .track { animation-play-state: paused; }
+@keyframes scroll { to { transform: var(--offset); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .group[aria-hidden] { display: none; }
+  .viewport { overflow: auto; }
+}

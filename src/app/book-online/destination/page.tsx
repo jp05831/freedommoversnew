@@ -1,50 +1,56 @@
 "use client";
 
+import { draftInquiry, InquiryDelivery, staticSite } from "@/components/InquiryDelivery";
+
 import { useBooking } from "@/context/BookingContext";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { sendInquiry } from "@/components/InquiryForm";
 import AddressAutocomplete from "@/components/AddressAutocomplete";
 
-const US_STATES = [
-  "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA",
-  "KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ",
-  "NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT",
-  "VA","WA","WV","WI","WY",
-];
+import { isFloridaZip } from "@/lib/florida-quote";
 
 export default function DestinationPage() {
+  const [draft, setDraft] = useState("");
   const { data, update } = useBooking();
   const router = useRouter();
   const [showManual, setShowManual] = useState(data.destUseManual);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const canProceed = showManual
-    ? data.destManualAddress.trim() && data.destManualCity.trim() && data.destManualState && data.destManualZip.trim()
+    ? data.destManualAddress.trim() && data.destManualCity.trim() && isFloridaZip(data.destManualZip)
     : data.destAddress.trim();
 
-  const handleSubmit = () => {
-    if (!canProceed) return;
-    update({ destUseManual: showManual });
-    setSubmitting(true);
-    setTimeout(() => {
+  const handleSubmit = async () => {
+    if (!canProceed || submitting) return;
+
+    setError("");
+    try {
+      const details = {
+        kind: "booking", name: `${data.firstName} ${data.lastName}`, phone: data.phone, email: data.email,
+        from: data.useManualAddress ? [data.manualAddress, data.apartment, data.manualCity, "FL", data.manualZip].filter(Boolean).join(", ") : [data.address, data.apartment].filter(Boolean).join(", "),
+        to: showManual ? [data.destManualAddress, data.destApartment, data.destManualCity, "FL", data.destManualZip].filter(Boolean).join(", ") : [data.destAddress, data.destApartment].filter(Boolean).join(", "),
+        date: data.moveDate, type: data.propertyType,
+        message: [data.floorLevel && `Floor: ${data.floorLevel}`, data.bedrooms && `Bedrooms: ${data.bedrooms}`].filter(Boolean).join(", "),
+      };
+      if (staticSite) {
+        setDraft(draftInquiry(details));
+        return;
+      }
+      setSubmitting(true);
+      const reference = await sendInquiry(details);
+      update({ destUseManual: showManual, destManualState: "FL", reference });
       router.push("/book-online/confirmation");
-    }, 2000);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Unable to save your request.");
+      setSubmitting(false);
+    }
   };
 
   if (submitting) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
-        <div className="animate-bounce-slow">
-          <svg viewBox="0 0 128 80" className="w-28 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="20" width="70" height="40" rx="4" fill="#9AAF5E" />
-            <rect x="72" y="30" width="36" height="30" rx="3" fill="#B0C274" />
-            <rect x="78" y="34" width="14" height="12" rx="2" fill="#c9d6df" />
-            <circle cx="24" cy="64" r="8" fill="#333" />
-            <circle cx="24" cy="64" r="4" fill="#888" />
-            <circle cx="90" cy="64" r="8" fill="#333" />
-            <circle cx="90" cy="64" r="4" fill="#888" />
-          </svg>
-        </div>
         <p className="text-lg font-semibold text-dark animate-pulse">Processing your request...</p>
       </div>
     );
@@ -56,7 +62,7 @@ export default function DestinationPage() {
         WHAT ADDRESS ARE YOU MOVING TO?
       </h1>
 
-      <div className="mt-8 space-y-4">
+      <div className="mt-8 space-y-4" onChange={() => setDraft("")}>
         {!showManual && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
@@ -64,13 +70,14 @@ export default function DestinationPage() {
               value={data.destAddress}
               onChange={(val) => update({ destAddress: val })}
               onPlaceSelect={(place) => {
+                setDraft("");
                 update({ destAddress: place.formatted });
               }}
               placeholder="Start typing your destination address..."
             />
             <button
               type="button"
-              onClick={() => setShowManual(true)}
+              onClick={() => { setDraft(""); setShowManual(true); }}
               className="text-sm text-gray-500 underline mt-2 hover:text-primary transition"
             >
               I don&apos;t see my address
@@ -118,17 +125,9 @@ export default function DestinationPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
-                <select
-                  value={data.destManualState}
-                  onChange={(e) => update({ destManualState: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary transition outline-none text-base bg-white"
-                >
-                  <option value="">Select...</option>
-                  {US_STATES.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
+                <label className="block text-sm font-medium text-gray-700 mb-1">State
+                  <input value="Florida" readOnly className="mt-1 w-full px-4 py-3 rounded-lg border border-gray-300 bg-gray-50" />
+                </label>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Zip / Postal Code</label>
@@ -136,7 +135,7 @@ export default function DestinationPage() {
                   type="text"
                   value={data.destManualZip}
                   onChange={(e) => update({ destManualZip: e.target.value.replace(/\D/g, "").slice(0, 5) })}
-                  placeholder="18960"
+                  placeholder="33025"
                   maxLength={5}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary transition outline-none text-base"
                 />
@@ -144,7 +143,7 @@ export default function DestinationPage() {
             </div>
             <button
               type="button"
-              onClick={() => setShowManual(false)}
+              onClick={() => { setDraft(""); setShowManual(false); }}
               className="text-sm text-gray-500 underline hover:text-primary transition"
             >
               Search for my address instead
@@ -160,14 +159,16 @@ export default function DestinationPage() {
         >
           Back
         </button>
+        {error && <p role="alert" className="text-red-700">{error}</p>}
         <button
           onClick={handleSubmit}
           disabled={!canProceed}
           className="flex-1 bg-primary text-white font-bold py-3.5 rounded-lg hover:bg-primary-dark transition shadow-sm text-lg disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          Submit
+          {staticSite ? "Prepare request" : "Submit"}
         </button>
       </div>
+      {staticSite && <div className="mt-4"><InquiryDelivery draft={draft} /></div>}
     </div>
   );
 }

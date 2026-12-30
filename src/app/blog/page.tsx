@@ -1,39 +1,37 @@
-import { Metadata } from "next";
-import Hero from "@/components/Hero";
 import Link from "next/link";
+import Hero from "@/components/Hero";
+import { BreadcrumbData, PageData } from "@/components/StructuredData";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Moving tips, guides, and news from Freedom Moving in Miramar and Broward County, Florida.",
-};
+export const metadata = pageMetadata("South Florida Moving Tips & Packing Guide", "Plan a Broward County move with practical tips on packing, condo access, and getting an accurate moving estimate.", "/blog");
+
+const guides = [
+  { icon: "average-moving-costs", title: "Get an estimate that reflects your move", text: "List furniture that needs disassembly, heavy items, and anything you want packed. Include the number of stairs, the elevator schedule, and the distance from curb to door at both addresses. Update your mover if those details change.", link: "/estimate", label: "Request a free estimate" },
+  { icon: "condo-moving", title: "Reserve condo elevators and loading areas", text: "Ask both building managers which elevator movers can use, what hours they allow, and whether they require paperwork. Confirm truck clearance before move day, especially if the loading area is in a garage.", link: "/services/apartment-moving", label: "Apartment moving services" },
+  { icon: "how-to-pack", title: "Pack for the first day in your new home", text: "Keep keys, medication, chargers, toiletries, a change of clothes, and important documents with you. Label boxes on the top and side with the room they belong in, and mark anything you need to reach first.", link: "/services/residential-moving", label: "Residential moving services" },
+];
 
 export default function BlogPage() {
-  return (
-    <>
-      <Hero
-        title="Moving Tips & Blog"
-        subtitle="Helpful advice, tips, and insights from our team of professional movers."
-        showCTA={false}
-      />
-
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-gray-50 rounded-2xl p-12 border border-gray-100">
-            <p className="text-5xl mb-4">📝</p>
-            <h2 className="text-2xl font-bold text-dark mb-4">Coming Soon</h2>
-            <p className="text-gray-600 mb-8 max-w-lg mx-auto">
-              We&apos;re working on helpful moving guides, packing tips, and local South Florida insights.
-              Check back soon for our latest articles!
-            </p>
-            <Link
-              href="/contact"
-              className="inline-block bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-primary-dark transition"
-            >
-              Contact Us Instead
-            </Link>
-          </div>
+  return <div className="info-page info-blog">
+      <PageData metadata={metadata} />
+    <BreadcrumbData items={[{ name: "Moving tips", path: "/blog" }]} />
+    <Hero title="Moving Tips & Guides" subtitle="Practical advice from Freedom Movers for your next move in Fort Lauderdale, Miramar or Broward County." />
+    <section className="reference-section">
+      <div className="reference-wrap">
+        <h2><strong>What to check before moving day</strong></h2>
+        <div className="tip-list">
+          {guides.map(guide => (
+            <article key={guide.title}>
+              <div>
+                <h3><Link href={`/resources/${guide.icon}`}>{guide.title}</Link></h3>
+                <p>{guide.text}</p>
+                <Link className="fl-text-link" href={`/resources/${guide.icon}`}>Read guide →</Link>
+                <Link className="fl-text-link" href={guide.link}>{guide.label}</Link>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+  </div>;
 }

@@ -1,0 +1,145 @@
+.panel {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  color: var(--reference-navy);
+  padding: clamp(26px, 2.25vw, 36px);
+  border-radius: 22px;
+  box-shadow: 0 2px 9px #0b155c33, 0 16px 34px #00053e20;
+  text-align: left;
+  scroll-margin-top: 20px;
+}
+
+.panel h2[id], .panel .confirmation h2 {
+  text-align: center;
+  color: #133571;
+  font-size: clamp(1.45rem, 6cqw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-weight: 760;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 14px;
+  margin: 22px 0;
+}
+
+.name { grid-column: 1 / -1; }
+
+.fields label, .sources legend {
+  font-size: .94rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.fields label { text-indent: 12px; }
+.fields span, .sources span {
+  color: #627188;
+  font-size: .78rem;
+  font-style: italic;
+  font-weight: 450;
+}
+
+.fields input {
+  display: block;
+  width: 100%;
+  height: 43px;
+  margin-top: 6px;
+  padding-inline: 16px;
+  font-size: .87rem;
+  font-weight: 500;
+  text-indent: 0;
+  color: var(--reference-navy);
+}
+:global(#free-quote) .fields input {
+  border: 1px solid #c4ccd6;
+  border-radius: 32px;
+  background: white;
+}
+.fields input::placeholder { color: #596b80; opacity: 1; }
+.panel :is(input, button, a):focus-visible { outline: 2px solid #1456c8; outline-offset: 2px; }
+.sources { min-width: 0; margin-bottom: 22px; }
+.sources div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; margin-top: 9px; }
+.sources label { display: flex; gap: 8px; align-items: center; min-height: 29px; font-size: .86rem; font-weight: 490; cursor: pointer; }
+.sources input { width: 15px; height: 15px; flex: none; accent-color: #133571; cursor: pointer; }
+
+.panel button {
+  width: 100%;
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 99px;
+  background: var(--sunshine);
+  color: #102e6a;
+  font-size: 1.1rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color .18s;
+}
+.panel button:hover { background: var(--sunshine-hover); }
+.panel button:disabled { cursor: wait; opacity: .7; }
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 17px;
+  gap: 7px;
+  font-size: .78rem;
+  color: #415572;
+  line-height: 1.5;
+}
+.note svg { flex: none; }
+.error { color: #a7162d; font-size: .9rem; margin-bottom: 14px; }
+.error a { text-decoration: underline; white-space: nowrap; }
+.confirmation {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 395px;
+  text-align: center;
+}
+.confirmation svg { margin-bottom: 22px; color: var(--reference-blue); }
+.confirmation p { max-width: 36ch; margin-top: 14px; line-height: 1.6; }
+
+@media (max-width: 990px) {
+  .panel { padding: 24px 20px; }
+  .fields input { font-size: 1rem; }
+  .fields input::placeholder { font-size: .83rem; }
+}
+@container (max-width: 385px) {
+  .fields { gap: 12px 10px; margin: 18px 0; }
+  .fields label, .sources legend { font-size: .88rem; }
+  .fields label { text-indent: 5px; }
+  .fields span, .sources span { font-size: .72rem; }
+  .fields input { padding-inline: 12px; }
+  .sources label { font-size: .8rem; min-height: 32px; }
+  .panel button { font-size: 1rem; min-height: 50px; }
+  .note { font-size: .75rem; }
+}
+@container (max-width: 325px) {
+  .fields label:not(:first-child) span { font-size: 0; }
+  .fields label:not(:first-child) span::after { content: "*"; font-size: .84rem; color: #bc1635; }
+  .fields input::placeholder { font-size: .75rem; }
+  .sources div { column-gap: 6px; }
+  .sources label { gap: 5px; font-size: .75rem; }
+}
+@container (max-width: 280px) {
+  .fields label { grid-column: 1 / -1; }
+  .panel h2[id="quote-title"] { font-size: 1.22rem; }
+  .fields label:not(:first-child) span { font-size: .72rem; }
+  .fields label:not(:first-child) span::after { content: none; }
+}
+
+@media (max-width: 580px) {
+  .panel { padding: 20px 17px; }
+  .fields { margin: 15px 0; gap: 10px; }
+  .sources { margin-bottom: 14px; }
+  .sources div { margin-top: 5px; }
+  .sources label { min-height: 29px; }
+  .note { margin-top: 12px; }
+}

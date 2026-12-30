@@ -1,147 +1,62 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import Hero from "@/components/Hero";
+import { notFound } from "next/navigation";
 import FAQ from "@/components/FAQ";
-import ContactForm from "@/components/ContactForm";
-import { services, getService } from "@/data/services";
-import { locations } from "@/data/locations";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { PageData, StructuredData } from "@/components/StructuredData";
+import ServiceGrid from "@/components/ServiceGrid";
+import { getService, visibleServices } from "@/data/services";
+import { serviceSearch } from "@/data/service-search";
+import { business } from "@/data/business";
+import { businessId, serviceCity, pageMetadata } from "@/lib/seo";
 
-interface Props {
-  params: Promise<{ slug: string }>;
-}
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => visibleServices().map(({ slug }) => ({ slug }));
 
-export async function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getService(slug);
+export async function generateMetadata({ params }: Props) {
+  const service = getService((await params).slug);
   if (!service) return {};
   return {
-    title: `${service.name} in Miramar & Broward County, FL`,
-    description: service.description,
+    ...pageMetadata(serviceSearch[service.slug]?.title ?? service.name,
+      `${service.shortDescription} Get a free quote from our Miramar team.`, `/services/${service.slug}`),
+    ...(service.draft ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
 export default async function ServicePage({ params }: Props) {
-  const { slug } = await params;
-  const service = getService(slug);
+  const service = getService((await params).slug);
   if (!service) notFound();
-
-  const otherServices = services.filter((s) => s.slug !== slug);
-
-  return (
-    <>
-      <Hero title={service.name} subtitle={service.description} showCTA={true} />
-
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
-              <h2 className="text-2xl font-bold text-dark mb-6">
-                What&apos;s Included
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-                {service.features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
-                    <span className="text-gray-700">{feature}</span>
-                  </div>
-                ))}
-              </div>
-
-              <h2 className="text-2xl font-bold text-dark mb-6">
-                Why Choose Freedom Moving for {service.name}?
-              </h2>
-              <div className="prose prose-gray max-w-none mb-12">
-                <p>
-                  Freedom Moving is a trusted choice for {service.name.toLowerCase()} in Broward County. Our family-owned company takes pride in every
-                  move, treating your belongings as if they were our own.
-                </p>
-                <p>
-                  We&apos;re backed by satisfied customers and now serve
-                  Miramar, Broward County, and surrounding South Florida communities. Our trained, professional crews arrive on time, communicate clearly, and finish the job right.
-                </p>
-                <p>
-                  Whether you need full-service packing, specialty item handling, or help with a complex move,
-                  we have the expertise to make your move stress-free.
-                </p>
-              </div>
-
-              {/* Areas We Serve */}
-              <div className="mb-12">
-                <h2 className="text-2xl font-bold text-dark mb-4">
-                  {service.name} Across Broward County
-                </h2>
-                <p className="text-gray-600 mb-4">
-                  We provide {service.name.toLowerCase()} services throughout Broward County and surrounding South Florida communities, including:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
-                  {locations.map((loc) => (
-                    <Link
-                      key={loc.slug}
-                      href={`/areas-served/${loc.slug}`}
-                      className="text-sm text-primary hover:underline font-medium py-1"
-                    >
-                      {service.name} in {loc.name} →
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {service.faqs.length > 0 && (
-                <>
-                  <h2 className="text-2xl font-bold text-dark mb-6">
-                    Frequently Asked Questions
-                  </h2>
-                  <FAQ items={service.faqs} />
-                </>
-              )}
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="lg:sticky lg:top-24 space-y-6">
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
-                  <h3 className="font-bold text-dark text-lg mb-4">Get a Free Estimate</h3>
-                  <ContactForm compact />
-                </div>
-
-                <div className="bg-white rounded-xl p-6 border border-gray-100">
-                  <h3 className="font-bold text-dark text-lg mb-4">Other Services</h3>
-                  <div className="space-y-2">
-                    {otherServices.map((s) => (
-                      <Link
-                        key={s.slug}
-                        href={`/services/${s.slug}`}
-                        className="block text-sm text-gray-600 hover:text-primary transition py-1"
-                      >
-                        {s.icon} {s.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="bg-primary rounded-xl p-6 text-white">
-                  <h3 className="font-bold text-lg mb-2">Need Help Now?</h3>
-                  <p className="text-white/80 text-sm mb-4">
-                    Call us for immediate assistance with your move.
-                  </p>
-                  <a
-                    href="tel:+12674149751"
-                    className="block text-center bg-accent text-dark font-bold py-3 rounded-lg hover:bg-accent-light transition"
-                  >
-                    📞 (267) 414-9751
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+  const search = serviceSearch[service.slug];
+  const related = visibleServices().filter(item => item.slug !== service.slug && !item.draft);
+  const recommendations = [...related.filter(item => item.category === service.category), ...related.filter(item => item.category !== service.category)].slice(0, 3);
+  return <div className="moving-pages">
+      <PageData metadata={await generateMetadata({ params })} />
+    <section className="fl-hero">
+      <div className="reference-wrap">
+        <Breadcrumbs items={[{ name: "Moving services", path: "/services" }, { name: service.name, path: `/services/${service.slug}` }]} structured={!service.draft} />
+        {!service.draft && <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${business.url}/services/${service.slug}#service`, url: `${business.url}/services/${service.slug}`, serviceType: service.name, name: service.name, description: service.shortDescription, provider: { "@id": businessId }, areaServed: [serviceCity, { "@type": "State", name: "Florida" }] }} />}
+        <div className="fl-hero-copy">
+          <p className="fl-kicker">{service.draft ? "Draft for review · service not yet confirmed" : "Serving Fort Lauderdale"}</p>
+          <h1>{service.name}</h1>
+          <p>{service.shortDescription}</p>
+          {service.draft ? <Link href="/services" className="reference-button">Browse moving services</Link> : <Link href="/estimate" className="reference-button">Get a free quote</Link>}
         </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+    <section className="reference-section"><div className="reference-wrap fl-content-pair service-plan">
+      <div><p className="fl-kicker">Scope</p><h2><strong>{service.draft ? "What to confirm" : "What’s included"}</strong></h2><ul className="fl-checklist">{service.included.map(item => <li key={item}>{item}</li>)}</ul></div>
+      <div><p className="fl-kicker">Move plan</p><h2><strong>How it works</strong></h2><ol className="fl-steps"><li>{service.first}</li><li>{service.next}</li></ol></div>
+    </div></section>
+    <section className="reference-section fl-tinted"><div className="reference-wrap fl-content-pair service-advice">
+      <div><p className="fl-kicker">Local know-how</p><h2><strong>Moving in Florida</strong></h2><p>{search?.advice ?? service.florida}</p><Link href="/areas-served/fort-lauderdale" className="fl-text-link">Fort Lauderdale moving guide</Link></div>
+      <div><p className="fl-kicker">Before moving day</p><h2><strong>{service.draft ? "Plan your options" : "Why work with Freedom Movers?"}</strong></h2><p>{service.draft ? "Use these questions to decide what to confirm before making arrangements." : "Our family-owned team is based in Miramar. Share the details up front so we can discuss the inventory, access and timing in one move plan."}</p><Link href="/resources/moving-checklist" className="fl-text-link">Use the Florida moving checklist</Link></div>
+    </div></section>
+    <section className="reference-section"><div className="reference-wrap">
+      <h2><strong>Frequently asked questions</strong></h2><FAQ items={[{ question: service.question, answer: service.answer }, { question: "What should I include in my quote request?", answer: "Send both Florida addresses, your preferred date and a short inventory. Include stairs, elevator windows, long carries or unusually heavy items." }]} />
+    </div></section>
+    <section className="reference-section fl-tinted"><div className="reference-wrap"><h2><strong>Related services</strong></h2><ServiceGrid items={recommendations} /></div></section>
+    <section className="reference-section reference-center fl-closing"><div className="reference-wrap">
+      <h2><strong>Tell us about your Florida move.</strong></h2><p>Share both addresses and timing so we can review what your move needs.</p><Link className="reference-button reference-button-outline" href="/estimate">Get a free quote</Link>
+    </div></section>
+  </div>;
 }

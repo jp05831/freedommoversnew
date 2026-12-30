@@ -1,17 +1,15 @@
-import { Metadata } from "next";
+import { PageData } from "@/components/StructuredData";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import { Phone, MapPin, Clock } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Get in touch with Freedom Moving for a free moving estimate. Serving Miramar, Broward County, and surrounding South Florida communities.",
-};
+export const metadata = pageMetadata("Contact Our Miramar Moving Team", "Call Freedom Moving in Miramar for a free Fort Lauderdale moving estimate. Find our phone number, hours and South Florida service area.", "/contact");
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="info-page info-contact">
+      <PageData metadata={metadata} breadcrumb="Contact" />
       <Hero
         title="Contact Us"
         subtitle="Ready to plan your move? Get in touch for a free, no-obligation estimate."
@@ -26,9 +24,9 @@ export default function ContactPage() {
             we&apos;re here to help.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12">
             {/* Phone */}
-            <div className="text-center bg-gray-50 rounded-xl p-6 sm:p-8 border border-gray-100 sm:col-span-2 md:col-span-1">
+            <div className="text-center bg-gray-50 rounded-xl p-6 sm:p-8 border border-gray-100 sm:col-span-2 lg:col-span-1">
               <div className="bg-primary/10 rounded-full p-4 w-16 h-16 flex items-center justify-center mx-auto mb-4">
                 <Phone className="w-7 h-7 text-primary" />
               </div>
@@ -45,7 +43,7 @@ export default function ContactPage() {
               </div>
               <h3 className="font-bold text-dark text-lg mb-2">Service Area</h3>
               <p className="text-gray-600">Miramar, FL</p>
-              <p className="text-gray-500 text-sm mt-1">Serving Broward County & South Florida</p>
+              <p className="text-gray-500 text-sm mt-1">Serving Fort Lauderdale & Broward County</p>
             </div>
 
             {/* Business Hours */}
@@ -73,21 +71,11 @@ export default function ContactPage() {
             </Link>
           </div>
 
-          {/* Google Map - Miramar */}
-          <div className="mt-12 rounded-xl overflow-hidden border border-gray-200">
-            <iframe
-              src="https://www.google.com/maps/embed/v1/place?key=AIzaSyCWEkCFDamQ_QuMIR1TYqOyEwGfuj63mK8&q=Miramar,+FL"
-              width="100%"
-              height="350"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Freedom Moving Service Area - Miramar Florida"
-            />
+          <div className="mt-8 text-center">
+            <Link className="fl-text-link" href="/areas-served">Explore our service areas →</Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

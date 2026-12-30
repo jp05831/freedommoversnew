@@ -4,7 +4,7 @@ import { useBooking } from "@/context/BookingContext";
 import { useRouter } from "next/navigation";
 
 export default function BookingMethodPage() {
-  const { data, update } = useBooking();
+  const { update } = useBooking();
   const router = useRouter();
 
   const select = (method: "online" | "call") => {
@@ -12,9 +12,8 @@ export default function BookingMethodPage() {
     if (method === "online") {
       router.push("/book-online/move-date");
     }
-    // "call" could trigger a callback request — for now just show confirmation
     if (method === "call") {
-      router.push("/book-online/confirmation");
+      router.push("/callback");
     }
   };
 
@@ -24,7 +23,7 @@ export default function BookingMethodPage() {
         WANT TO CONTINUE ONLINE?
       </h1>
       <p className="text-gray-500 mt-2 leading-relaxed">
-        Our online system gives you an instant estimate and lets you reserve your move in just minutes, anytime. If you&apos;d prefer, we can also go over everything and book it with you over the phone.
+        Send your move details online or ask us to call you about your move.
       </p>
 
       <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -51,7 +50,7 @@ export default function BookingMethodPage() {
             </svg>
           </div>
           <span className="font-bold text-dark text-lg">Get Estimate Online</span>
-          <span className="text-sm text-gray-500 text-center">Continue online and get an instant estimate now</span>
+          <span className="text-sm text-gray-500 text-center">Continue online to request an estimate</span>
         </button>
       </div>
 

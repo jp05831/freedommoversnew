@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
 export interface BookingData {
+  reference: string;
   // Step 1: Service Location
   address: string;
   apartment: string;
@@ -42,6 +43,7 @@ export interface BookingData {
 }
 
 const defaultData: BookingData = {
+  reference: "",
   address: "",
   apartment: "",
   isBusiness: false,

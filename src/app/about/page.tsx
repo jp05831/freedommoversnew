@@ -1,18 +1,15 @@
-import { Metadata } from "next";
+import { PageData } from "@/components/StructuredData";
+import { pageMetadata } from "@/lib/seo";
 import Hero from "@/components/Hero";
-import { Star } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about Freedom Moving — a family-owned moving company serving Miramar, Broward County, and South Florida.",
-};
+export const metadata = pageMetadata("About Our Family-Owned Moving Company", "Meet Freedom Moving, a family-owned company based in Miramar serving Fort Lauderdale and Broward County homes and businesses.", "/about");
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="info-page info-about">
+      <PageData metadata={metadata} breadcrumb="About us" />
       <Hero
-        title="Miramar Moving Company | Freedom Moving"
+        title="Our family moving company in Miramar"
         subtitle="Freedom Moving provides residential, commercial, and local moving services throughout Broward County and South Florida—with reliable, professional care backed by years of experience."
         showCTA={false}
       />
@@ -20,15 +17,13 @@ export default function AboutPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-dark mb-6">
-            Our Story – A Family Moving Company Now Serving South Florida
+            From Pennsylvania to South Florida
           </h2>
           <div className="prose prose-gray max-w-none">
             <p className="text-lg text-gray-600 leading-relaxed mb-6">
-              Freedom Moving was built on a simple
-              mission: deliver dependable, high-quality moving services that people can trust. Over the
-              years, we&apos;ve grown from a small local crew into one of the most recognized
-              moving companies in the communities we serve. We are now based in Miramar,
-              serving Pembroke Pines, Hollywood, Fort Lauderdale, Davie, and Broward County.
+              We started Freedom Movers in Pennsylvania. After a decade of moving families there,
+              we made a big move of our own. Today, Miramar is home, and our focus is helping
+              people settle into Fort Lauderdale and the surrounding Broward County communities.
             </p>
             <p className="text-gray-600 leading-relaxed mb-6">
               As a family-owned and operated moving company, every move we complete reflects directly on
@@ -41,19 +36,6 @@ export default function AboutPage() {
               committed to delivering every move with professionalism, precision, and care — ensuring each
               experience truly reflects what Freedom Moving stands for.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 mb-12">
-            {[
-              { number: "Family", label: "Owned & Operated" },
-              { number: "4.9", label: "Star Google Rating" },
-              { number: "1000s", label: "Families Moved" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center bg-gray-50 rounded-xl p-6">
-                <p className="text-4xl font-bold text-primary">{stat.number}</p>
-                <p className="text-gray-600 mt-1">{stat.label}</p>
-              </div>
-            ))}
           </div>
 
           <h2 className="text-3xl font-bold text-dark mb-6">Our Values</h2>
@@ -99,26 +81,12 @@ export default function AboutPage() {
           </p>
           <div className="bg-gray-50 rounded-xl p-6 inline-block border border-gray-100 mb-8">
             <p className="text-sm text-gray-500">Our New Home</p>
-            <p className="font-semibold text-dark">📍 Based in Miramar, Florida</p>
+            <p className="font-semibold text-dark">Based in Miramar, Florida</p>
           </div>
 
-          {/* Google Rating */}
-          <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />
-                ))}
-                <Star className="w-6 h-6 text-yellow-400" style={{ clipPath: "inset(0 20% 0 0)" }} />
-              </div>
-              <div>
-                <p className="font-bold text-dark text-lg">4.9 Stars on Google</p>
-                <p className="text-sm text-gray-500">Based on verified customer reviews</p>
-              </div>
-            </div>
-          </div>
+
         </div>
       </section>
-    </>
+    </div>
   );
 }

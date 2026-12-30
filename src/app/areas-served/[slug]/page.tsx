@@ -1,217 +1,97 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { PageData } from "@/components/StructuredData";
 import Link from "next/link";
-import Hero from "@/components/Hero";
-import ContactForm from "@/components/ContactForm";
-import {
-  locations,
-  getLocation,
-  getLocationSlugs,
-  cityNeighborhoods,
-} from "@/data/locations";
-import { services } from "@/data/services";
-import {
-  Home,
-  Building2,
-  MapPin,
-  Armchair,
-  Truck,
-  Heart,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { notFound } from "next/navigation";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import FAQ from "@/components/FAQ";
+import { cityNeighborhoods, getLocation, getLocationSlugs, locations } from "@/data/locations";
+import { pageMetadata } from "@/lib/seo";
+import { House, Building2, BriefcaseBusiness, Route, MapPin, Check, ClipboardList, ChevronRight } from "lucide-react";
 
-/** Map service slugs to Lucide icons */
-const serviceIcons: Record<string, LucideIcon> = {
-  "residential-moving": Home,
-  "apartment-moving": Building2,
-  "local-moving": MapPin,
-  "furniture-movers": Armchair,
-  "long-distance-moving": Truck,
-  "senior-moving": Heart,
-};
+const services = [
+  ["residential-moving", "Local residential moves", House],
+  ["apartment-moving", "Apartment and condo moves", Building2],
+  ["office-moving", "Office moves", BriefcaseBusiness],
+  ["long-distance-moving", "Long distance within Florida", Route],
+] as const;
 
-interface Props {
-  params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return getLocationSlugs().map((slug) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const location = getLocation(slug);
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
+export const generateStaticParams = () => getLocationSlugs().map(slug => ({ slug }));
+export async function generateMetadata({ params }: Props) {
+  const location = getLocation((await params).slug);
   if (!location) return {};
-  return {
-    title: `${location.adjective} Movers in ${location.name}, FL | Freedom Moving`,
-    description: `${location.adjective} movers in ${location.name}, FL. Freedom Moving offers professional residential and commercial moving services throughout Broward County.`,
-  };
+  const area = location.name.includes("Florida") ? location.name : `${location.name}, FL`;
+  if (location.slug === "fort-lauderdale") {
+    return pageMetadata("Fort Lauderdale Moving Guide & Condo Access",
+      "Plan a Fort Lauderdale move with tips for Las Olas loading docks, beach condos, elevator reservations, parking and waterfront access.", "/areas-served/fort-lauderdale");
+  }
+  if (location.slug === "broward-county") {
+    return pageMetadata("Movers in Broward County, FL", "Plan a Broward County move from a gated community to a coastal condo. Check access rules, compare moving services and request a free estimate.", "/areas-served/broward-county");
+  }
+  return pageMetadata(`Movers in ${area}`, `Moving in ${area}? ${location.aboutCommunity.split(/(?<=\.)\s/)[0]}`, `/areas-served/${location.slug}`);
 }
 
 export default async function LocationPage({ params }: Props) {
-  const { slug } = await params;
-  const location = getLocation(slug);
+  const location = getLocation((await params).slug);
   if (!location) notFound();
-
-  const neighborhoodSection = cityNeighborhoods[slug];
-  const otherCities = locations.filter((l) => l.slug !== slug);
-
-  return (
-    <>
-      <Hero
-        title={`${location.adjective} Movers in ${location.name}, FL`}
-        subtitle={location.description}
-      />
-
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Main Content */}
-            <div className="lg:col-span-2">
-              <h2 className="text-2xl font-bold text-dark mb-6">
-                Why Choose Freedom Moving for Your {location.name} Move?
-              </h2>
-              <div className="space-y-4 mb-12">
-                {location.highlights.map((h) => (
-                  <div key={h} className="flex items-start gap-3">
-                    <span className="text-primary font-bold mt-0.5">✓</span>
-                    <span className="text-gray-700">{h}</span>
-                  </div>
-                ))}
-              </div>
-
-              <h2 className="text-2xl font-bold text-dark mb-4">
-                Moving Services in {location.name}
-              </h2>
-              <p className="text-gray-600 mb-6">
-                As a family-owned full-service moving company, we offer comprehensive
-                moving solutions for {location.name} residents. Whether you&apos;re moving across the street
-                or across the state, our trained professional crews handle every detail.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
-                {services.map((s) => {
-                  const Icon = serviceIcons[s.slug] ?? MapPin;
-                  return (
-                    <Link
-                      key={s.slug}
-                      href={`/services/${s.slug}`}
-                      className="flex items-center gap-3 p-4 rounded-lg border border-gray-100 hover:border-primary/20 hover:shadow-sm transition"
-                    >
-                      <Icon className="w-6 h-6 text-primary shrink-0" />
-                      <div>
-                        <p className="font-semibold text-dark">
-                          {s.name} in {location.name}
-                        </p>
-                        <p className="text-xs text-gray-500">Learn more →</p>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <h2 className="text-2xl font-bold text-dark mb-4">
-                About Moving in {location.name}, FL
-              </h2>
-              <p className="text-gray-600 mb-8 leading-relaxed">
-                {location.aboutCommunity}
-              </p>
-
-              {/* Zip codes */}
-              <div className="mb-8 p-4 bg-gray-50 rounded-lg border border-gray-100">
-                <p className="text-gray-700 text-sm">{location.zipCodesBlurb}</p>
-              </div>
-
-              {/* Neighborhoods / sub-areas */}
-              {neighborhoodSection && (
-                <div className="mb-12">
-                  <h2 className="text-2xl font-bold text-dark mb-4">
-                    {neighborhoodSection.heading}
-                  </h2>
-                  <p className="text-gray-600 mb-6">
-                    {neighborhoodSection.intro}
-                  </p>
-                  <div className="space-y-4">
-                    {neighborhoodSection.neighborhoods.map((n) => (
-                      <div
-                        key={n.anchor}
-                        id={n.anchor}
-                        className="p-4 rounded-lg bg-gray-50 border border-gray-100 scroll-mt-24"
-                      >
-                        <h3 className="font-semibold text-dark mb-1">{n.name}</h3>
-                        <p className="text-gray-600 text-sm">{n.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* FAQs */}
-              {location.faqs && location.faqs.length > 0 && (
-                <div className="mb-12">
-                  <h2 className="text-2xl font-bold text-dark mb-6">
-                    Frequently Asked Questions About Moving in {location.name}
-                  </h2>
-                  <div className="space-y-6">
-                    {location.faqs.map((faq, i) => (
-                      <div key={i}>
-                        <h3 className="font-semibold text-dark mb-2">{faq.question}</h3>
-                        <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Other Cities */}
-              <h2 className="text-2xl font-bold text-dark mb-4">
-                Other Areas We Serve
-              </h2>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {otherCities.map((loc) => (
-                  <Link
-                    key={loc.slug}
-                    href={`/areas-served/${loc.slug}`}
-                    className="text-sm text-gray-700 hover:text-primary font-medium transition py-1"
-                  >
-                    {loc.name}, FL →
-                  </Link>
-                ))}
-                <Link
-                  href="/areas-served"
-                  className="text-sm text-primary font-semibold hover:underline py-1"
-                >
-                  View All Areas →
-                </Link>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-100">
-                  <h3 className="font-bold text-dark text-lg mb-4">
-                    Free Estimate for Your {location.name} Move
-                  </h3>
-                  <ContactForm compact />
-                </div>
-
-                <div className="bg-primary rounded-xl p-6 text-white">
-                  <h3 className="font-bold text-lg mb-2">Ready to Move?</h3>
-                  <p className="text-white/80 text-sm mb-4">
-                    Call us today for a free, no-obligation estimate.
-                  </p>
-                  <a
-                    href="tel:+12674149751"
-                    className="block text-center bg-accent text-dark font-bold py-3 rounded-lg hover:bg-accent-light transition"
-                  >
-                    📞 (267) 414-9751
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  const neighborhoods = cityNeighborhoods[location.slug];
+  const area = location.name.includes("Florida") ? location.name : `${location.name}, FL`;
+  const fort = location.slug === "fort-lauderdale";
+  const tips = fort ? [
+    "Check whether the condo requires a certificate of insurance and when it’s due.",
+    "Confirm downtown parking, dock hours and elevator reservations.",
+    "Plan a dry loading spot for afternoon rain at Fort Lauderdale Beach.",
+  ] : [
+    "List both addresses, your moving date and the largest items you’re bringing.",
+    "Check where the truck can park and how far the crew will carry furniture.",
+    "Confirm gate access, elevator reservations and loading hours at both addresses.",
+  ];
+  return <div className="moving-pages">
+      <PageData metadata={await generateMetadata({ params })} />
+    <section className="fl-hero"><div className="reference-wrap">
+      <Breadcrumbs items={[{ name: "Florida service areas", path: "/areas-served" }, { name: location.name, path: `/areas-served/${location.slug}` }]} />
+      <div className="fl-hero-copy">
+        <p className="fl-kicker">Florida moving services</p>
+        <h1>{fort ? <>Moving in <span>Fort Lauderdale, FL</span></> : <>Movers in <span>{area}</span></>}</h1>
+        {fort ? <p>Our <Link href="/">Miramar-based movers</Link> help Fort Lauderdale residents and businesses move. Check building access, parking and elevator times before you choose a date.</p> :
+        <p>Moving your home or business in {location.name}? Our family-owned team in Miramar can help with packing, furniture assembly and moves across Florida.</p>}
+        <Link className="reference-button" href="/estimate">Get a free quote</Link>
+      </div>
+    </div></section>
+    <section className="reference-section"><div className="reference-wrap fl-content-pair">
+      <div>
+        <h2>Planning a move in {location.name}</h2>
+        <p>{location.aboutCommunity}</p>
+        {location.zipCodes.length > 0 ? <p>{fort ? "In Rio Vista or Harbor Beach, check driveway clearance and the walk from the truck to the waterfront entrance." : location.zipCodesBlurb}</p> : <p>{location.highlights[0]}</p>}
+      </div>
+      <div className="move-prep">
+        <h3>What to prepare</h3>
+        <ul>{tips.map(tip => <li key={tip}><Check size={19} aria-hidden="true" />{tip}</li>)}</ul>
+        <Link href="/resources/moving-checklist"><ClipboardList size={19} aria-hidden="true" />Florida moving checklist</Link>
+      </div>
+    </div></section>
+    {neighborhoods && <section className="reference-section"><div className="reference-wrap">
+      <h2>{neighborhoods.heading}</h2><p>{neighborhoods.intro}</p>
+      <div className="fl-service-grid neighborhood-notes">{neighborhoods.neighborhoods.map(item => (
+        <article id={item.anchor} className="fl-service-item" key={item.anchor}><h3>{item.name}</h3><p>{item.description}</p></article>
+      ))}</div>
+    </div></section>}
+    <section className="reference-section fl-tinted"><div className="reference-wrap fl-content-pair">
+      <div><h2>Moving services</h2>
+        <div className="move-links">{services.map(([slug, label, Icon]) => (
+          <Link key={slug} href={`/services/${slug}`}><Icon aria-hidden="true" size={21} />{label}<ChevronRight aria-hidden="true" size={17} /></Link>
+        ))}</div>
+      </div>
+      <div><h2>Moving questions</h2><FAQ items={fort ? [
+        { question: "How long does an apartment move take?", answer: "The number of loads, elevator wait times and distance from the dock to the unit all affect timing. Share both elevator windows and your furniture list so the crew can estimate how much time to reserve." },
+        { question: "How can I compare Fort Lauderdale moving costs?", answer: "Give each mover the same inventory and access details. Compare crew time, minimums, travel, packing supplies and any charges for long carries on the written estimates." },
+      ] : location.faqs ?? []} /></div>
+    </div></section>
+    <section className="reference-section"><div className="reference-wrap">
+      <div className="move-heading"><h2>Explore Florida service areas</h2><Link href="/areas-served">View all service areas</Link></div>
+      <div className="move-directory">{locations.filter(item => item.slug !== location.slug).slice(0, 6).map(item => (
+        <Link key={item.slug} href={`/areas-served/${item.slug}`}><MapPin size={18} aria-hidden="true" />{item.name}</Link>
+      ))}</div>
+    </div></section>
+  </div>;
 }
